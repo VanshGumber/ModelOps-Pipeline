@@ -1,0 +1,18 @@
+paths:
+  data: "data/cantera_data.csv"
+  results: "logs/model_results.csv"
+
+data:
+  n_samples: 1000
+  seed: 42
+  temp_range: [600, 900]
+  pressure_range: [50, 300]
+  composition: "N2:0.25, H2:0.75"
+
+train:
+  test_size: 0.2
+  seed: 42
+
+topsis:
+  weights: [0.4, 0.3, 0.3]
+  impacts: ["-", "-", "+"]

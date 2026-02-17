@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+
+  trainer:
+    build: .
+    container_name: mlops-trainer
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./models:/app/models
+    command: ["python", "Main Pipeline.py"]
+  api:
+    build: ./api
+    container_name: mlops-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+    depends_on:
+      trainer:
+        condition: service_completed_successfully
