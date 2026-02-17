@@ -1,25 +1,33 @@
-# Containerized ML Pipeline with Automated Model Selection & Serving
+# ModelOps Pipeline: Containerized Training, Selection, and Deployment System
 
 ## Overview
 
 This project implements a fully containerized machine learning workflow
 that:
 
--   Generates simulation data\
--   Trains multiple models automatically\
--   Selects the best model using a configurable decision framework\
--   Versions artifacts with metadata\
--   Deploys the selected model as a live API\
+-   Generates simulation data
+-   Trains multiple models automatically
+-   Selects the best model using a configurable decision framework
+-   Versions artifacts with metadata
+-   Deploys the selected model as a live API
 -   Runs reproducibly with a single command
 
-The system demonstrates an end-to-end production-style ML lifecycle
-rather than a notebook-based experiment.
 
 ------------------------------------------------------------------------
 
 ## Architecture
 
-Data → Training → Selection → Versioning → API Serving
+    Data Generation
+          ↓
+    Training Service (multiple models + evaluation)
+          ↓
+    Model Selection & Versioning (TOPSIS + metadata)
+          ↓
+    Shared Artifact Storage
+          ↓
+    API Service loads latest model
+          ↓
+    Prediction Response
 
 ------------------------------------------------------------------------
 
@@ -53,7 +61,8 @@ Data → Training → Selection → Versioning → API Serving
 
 ## Tech Stack
 
--   Python / scikit-learn
+-   Python
+-   scikit-learn
 -   FastAPI
 -   Docker & Docker Compose
 -   YAML configuration
@@ -96,7 +105,8 @@ Example request:
 
     GET /metrics
 
-Returns model version, metrics, timestamp, and config used.
+Returns model version, evaluation metrics, timestamp, and configuration
+used.
 
 ------------------------------------------------------------------------
 
@@ -109,26 +119,3 @@ Returns model version, metrics, timestamp, and config used.
     data/                # generated datasets
     docker-compose.yml   # orchestration
     config.yaml          # experiment configuration
-
-------------------------------------------------------------------------
-
-## Design Goals
-
-This project focuses on production-minded ML engineering:
-
--   reproducibility\
--   lifecycle awareness\
--   deployment readiness\
--   architecture thinking
-
-------------------------------------------------------------------------
-
-## Future Extensions
-
--   experiment history database\
--   drift monitoring\
--   scheduled retraining
-
-------------------------------------------------------------------------
-
-MIT License
